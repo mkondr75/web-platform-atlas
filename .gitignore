@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local SQLite stores & downloaded release assets
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+db_v2/store/
+
+# Run outputs & logs (keep declarative html5_spec_tables.json)
+*/out/*
+!laba_04/out/html5_spec_tables.json
+llm_logs/
+*.log
+*.tar.gz
+*.zip
