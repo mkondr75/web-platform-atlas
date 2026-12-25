@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a parser divergence, extraction defect, or API issue with a reproducible test case.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please provide a minimal, deterministic reproduction case."
+  - type: dropdown
+    id: contour
+    attributes:
+      label: Affected Engineering Contour
+      options:
+        - "1. Material Fetchers (fetchers/)"
+        - "2. Slot & Entity Extractor (compiler/)"
+        - "3. Modular SQLite SSOT (db_v2/)"
+        - "4. Dual & Triple Oracles (webref/, laba_02/, laba_04/)"
+        - "5. HTML5 Reference Parser (laba_04/html5_parser/)"
+        - "6. Read-Only Open API (backend/open_api_server.py)"
+        - "Documentation / Release Assets"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Input & Command
+      placeholder: "Exact HTML input, spec_id, or CLI command..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Output (WPT / Spec Anchor / Chrome)
+      placeholder: "Reference spec #anchor, WPT fixture, or diff output..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python Version & OS
+      placeholder: "e.g., Python 3.12 on Ubuntu 24.04 / Windows MSYS2"
+    validations:
+      required: false

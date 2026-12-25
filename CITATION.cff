@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Web Platform Atlas"
+message: "If you use Web Platform Atlas, its modular SQLite specification snapshots, or its HTML5 triple-oracle verification artifacts in research or engineering work, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Kondrashin"
+    given-names: "Max"
+repository-code: "https://github.com/mkondr75/web-platform-atlas"
+url: "https://mkondr75.github.io/web-platform-atlas/"
+abstract: "Open-source instrumental integrator, modular read-only SQLite SSOT, and continuous specification drift monitor for web platform standards (WHATWG, W3C, WebRef, WPT, MDN), paired with a zero-regex HTML5 §13.2 reference parser verified against WPT and live Chromium/Blink."
+keywords:
+  - "web-standards"
+  - "whatwg"
+  - "w3c"
+  - "html5-parser"
+  - "sqlite"
+  - "wpt"
+  - "verification"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-20"
