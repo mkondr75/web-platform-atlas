@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.1.0",
+  "description": "Декларативный словарь 12 канонических суперсущностей спецификаций W3C/WHATWG/ECMA (на базе фактов audit_corpus_entities_00.json). Управляет структурной классификацией контейнеров в html_slot_extractor.py без текстовых эвристик.",
+  "canonical_entities": [
+    "idl",
+    "algorithm",
+    "spec_def",
+    "grammar",
+    "example",
+    "code_sample",
+    "switch",
+    "domintro",
+    "note",
+    "table",
+    "definition_list",
+    "dfn"
+  ],
+  "unit_id_prefixes": {
+    "idl": "idl",
+    "algorithm": "alg",
+    "spec_def": "sdef",
+    "grammar": "gram",
+    "example": "ex",
+    "code_sample": "code",
+    "switch": "sw",
+    "domintro": "domintro",
+    "note": "note",
+    "table": "tbl",
+    "definition_list": "def",
+    "ol": "ol",
+    "ul": "lst"
+  },
+  "section_container_tags": [
+    "section",
+    "emu-clause",
+    "emu-annex"
+  ],
+  "block_rules": [
+    {
+      "entity_type": "grammar",
+      "tags": ["pre", "emu-production", "div"],
+      "classes_any": ["grammar", "prod", "cddl"],
+      "match_tags_without_class": ["emu-production"],
+      "comment": "WebIDL pre.grammar, CSS pre.prod, BiDi pre.cddl, ECMA emu-production (до idl, чтобы pre.cddl.def не попадал в idl)"
+    },
+    {
+      "entity_type": "idl",
+      "tags": ["pre"],
+      "classes_any": ["idl", "def"],
+      "comment": "Bikeshed pre.idl / pre.def; Wattsi pre > code.idl обрабатывается child_code_rules"
+    },
+    {
+      "entity_type": "algorithm",
+      "tags": ["div", "ol", "section", "emu-alg"],
+      "attrs_any": ["data-algorithm"],
+      "classes_any": ["algorithm"],
+      "match_tags_without_class": ["emu-alg"],
+      "comment": "Wattsi div[data-algorithm], Bikeshed div/ol/section.algorithm, ECMA emu-alg"
+    },
+    {
+      "entity_type": "spec_def",
+      "tags": ["table", "dl"],
+      "classes_any": ["propdef", "descdef", "elementdef", "element", "def"],
+      "comment": "W3C CSS table.propdef/descdef, WHATWG HTML dl.element (паспорта элементов/свойств)"
+    },
+    {
+      "entity_type": "domintro",
+      "tags": ["dl", "div"],
+      "classes_any": ["domintro"],
+      "comment": "WHATWG dl.domintro"
+    },
+    {
+      "entity_type": "switch",
+      "tags": ["dl", "div"],
+      "classes_any": ["switch"],
+      "comment": "W3C/WHATWG dl.switch"
+    },
+    {
+      "entity_type": "example",
+      "tags": ["div", "p", "pre", "aside", "section", "details"],
+      "classes_any": ["example"],
+      "comment": "Универсальные примеры во всех 20 спеках"
+    },
+    {
+      "entity_type": "code_sample",
+      "tags": ["pre"],
+      "classes_any": ["highlight", "lang-css", "lang-html", "lang-js", "lang-javascript", "lang-http", "lang-json"],
+      "attrs_any": ["data-language"],
+      "comment": "Bikeshed pre.highlight / pre.lang-* / pre[data-language]"
+    },
+    {
+      "entity_type": "note",
+      "tags": ["p", "div", "aside", "blockquote", "dd", "section", "details", "emu-note"],
+      "classes_any": ["note", "warning", "advisement", "issue", "xxx", "ednote", "informative", "status"],
+      "match_tags_without_class": ["emu-note"],
+      "comment": "Примечания, предупреждения, advisement, issue во всех картелях"
+    },
+    {
+      "entity_type": "table",
+      "tags": ["table", "emu-table"],
+      "match_tags_without_class": ["table", "emu-table"],
+      "comment": "Обычные и нормативные таблицы (не попавшие в spec_def)"
+    },
+    {
+      "entity_type": "definition_list",
+      "tags": ["dl"],
+      "match_tags_without_class": ["dl"],
+      "comment": "Списки определений (не попавшие в switch/domintro/spec_def)"
+    },
+    {
+      "entity_type": "ol",
+      "tags": ["ol"],
+      "match_tags_without_class": ["ol"],
+      "comment": "Нумерованные списки (кандидаты на promotion в algorithm в пост-проходе)"
+    },
+    {
+      "entity_type": "ul",
+      "tags": ["ul"],
+      "match_tags_without_class": ["ul"],
+      "comment": "Маркированные списки"
+    }
+  ],
+  "pre_child_code_rules": {
+    "idl": ["idl"],
+    "code_sample": ["html", "js", "javascript", "css", "http", "json", "xml", "abnf", "highlight"]
+  },
+  "anchor_inline_tags": ["dfn", "a", "span"],
+  "unit_composition_rules": {
+    "informative_ancestors": ["example", "note", "domintro"],
+    "algorithm_container_rule": {
+      "demote_raw_classes_without_steps": ["data-algorithm", "algorithm"],
+      "step_child_types": ["algorithm", "switch"],
+      "demote_under_informative": true,
+      "demote_under_informative_types": ["algorithm", "idl"]
+    },
+    "ol_promotion_rules": {
+      "exclude_under_informative": true,
+      "min_step_matches": 1,
+      "step_verbs": [
+        "abort", "acknowledge", "activate", "add", "adopt", "advance", "append",
+        "apply", "ask", "assert", "assign", "attach", "attempt", "batch", "block",
+        "branch", "call", "cancel", "cause", "change", "check", "choose", "clamp",
+        "clean", "clear", "close", "collect", "complete", "compute", "consume",
+        "continue", "convert", "copy", "create", "deactivate", "decrease",
+        "decrement", "decrypt", "define", "delete", "dequeue", "destroy",
+        "determine", "discard", "dismiss", "dispatch", "display", "do",
+        "down-mix", "dump", "emit", "empty", "end", "enqueue", "ensure", "error",
+        "establish", "execute", "extend", "extract", "fail", "fetch", "finalize",
+        "find", "finish", "fire", "for", "gather", "generate", "give", "handle",
+        "hand-off", "if", "increase", "increment", "initialize", "insert",
+        "interpret", "invoke", "issue", "jump", "let", "load", "make", "mark",
+        "match", "move", "multiply", "navigate", "otherwise", "paint", "parse",
+        "perform", "place", "pop", "populate", "prepare", "prepend", "process",
+        "prompt", "push", "query", "queue", "recalculate", "reconsume", "rectify",
+        "reference", "register", "reinitialize", "reject", "release", "remap",
+        "remove", "render", "replace", "report", "reset", "resolve", "restore",
+        "return", "run", "score", "scroll", "send", "serialize", "set", "shuffle",
+        "skip", "sort", "spin", "split", "start", "stop", "store", "strip",
+        "suspend", "switch", "take", "terminate", "throw", "trap", "try",
+        "undisplay", "unset", "up-mix", "update", "upgrade", "use", "validate",
+        "verify", "visit", "wait", "while"
+      ],
+      "step_inline_phrases": [
+        "abort all these steps",
+        "abort these steps",
+        "fire a simple event",
+        "fire an event",
+        "in parallel",
+        "queue a task",
+        "queue an element task",
+        "queue a global task",
+        "queue a microtask",
+        "reject",
+        "resolve",
+        "run the following steps",
+        "run these steps",
+        "terminate these steps"
+      ],
+      "step_anchor_prefixes": ["⌛", "otherwise,", "otherwise "],
+      "intro_phrases": [
+        "these steps",
+        "following steps",
+        "substeps",
+        "algorithm",
+        "steps are",
+        "steps must be",
+        "getter steps",
+        "setter steps",
+        "must act as follows",
+        "proceed as follows",
+        "do the following",
+        "run the",
+        "perform the",
+        "steps to ",
+        "when invoked",
+        "as follows",
+        "to "
+      ]
+    },
+    "one_line_algo_rule": {
+      "enabled": true,
+      "slot_role": "paragraph",
+      "prefix": "To ",
+      "require_dfn_after_prefix": true,
+      "require_dfn_attr": "data-export",
+      "allowed_dfn_types": ["dfn", "abstract-op"],
+      "exclude_under_informative": true,
+      "uid_prefix": "alg_1l"
+    },
+    "spec_def_anchor_attach_rule": {
+      "enabled": true,
+      "raw_classes": ["element"],
+      "attach_idl_from_heading": true,
+      "prev_heading_roles": ["heading"],
+      "attach_def_term_to_algo": true
+    }
+  }
+}

@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Zero-Regex & HTML5 Parser Smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile all Python sources
+        run: python -m compileall -q .
+
+      - name: Enforce zero-regex invariant in laba_04/
+        run: |
+          python - <<'PY'
+          import ast, pathlib, sys
+          bad = []
+          for p in sorted(pathlib.Path("laba_04").rglob("*.py")):
+              tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Import) and any(a.name == "re" for a in node.names):
+                      bad.append(f"{p}:{node.lineno}")
+                  elif isinstance(node, ast.ImportFrom) and node.module == "re":
+                      bad.append(f"{p}:{node.lineno}")
+          if bad:
+              print("Forbidden 'import re' found:", bad)
+              sys.exit(1)
+          print("OK: 0 regex imports across laba_04/")
+          PY
+
+      - name: Smoke-test HTML5 §13.2 parser (L1+L2+L3, 0 pip deps)
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "laba_04/html5_parser")
+          from tree_foreign import Html5Parser
+          from dom import serialize_html5lib_tree
+
+          parser = Html5Parser("laba_04/out/html5_spec_tables.json")
+
+          # 1. Adoption Agency Algorithm
+          doc1 = parser.parse_document("<a>1<p>2</a>3</p>")
+          dump1 = serialize_html5lib_tree(doc1)
+          assert "<a>" in dump1 and "<p>" in dump1 and '"3"' in dump1, dump1
+
+          # 2. Foreign content (SVG camelCase adjustment)
+          doc2 = parser.parse_document("<!DOCTYPE html><svg><foreignobject viewbox='0 0 10 10'></foreignobject></svg>")
+          dump2 = serialize_html5lib_tree(doc2)
+          assert "<svg foreignObject>" in dump2 and 'viewBox="0 0 10 10"' in dump2, dump2
+
+          # 3. Named entities (Trie maximum munch)
+          doc3 = parser.parse_document("<p>&amp;&copy;&NotEqualTilde;</p>")
+          dump3 = serialize_html5lib_tree(doc3)
+          assert "&©\u2242\u0338" in dump3, dump3
+
+          print("OK: HTML5 L1+L2+L3 smoke tests passed")
+          PY
+
+      - name: Verify CLI entrypoints (--help)
+        run: |
+          python backend/open_api_server.py --help > /dev/null
+          python laba_04/run_l2_gate.py --help > /dev/null
+          python laba_04/run_l3_gate.py --help > /dev/null
+          echo "OK: CLI entrypoints verified"

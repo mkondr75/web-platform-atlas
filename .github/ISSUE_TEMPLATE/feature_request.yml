@@ -1,0 +1,24 @@
+name: Feature / Spec Coverage Request
+description: Propose a new specification slice, oracle audit layer, or tooling improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Engineering Goal
+      placeholder: "Describe the specification, oracle layer, or capability to add..."
+    validations:
+      required: true
+  - type: textarea
+    id: oracle
+    attributes:
+      label: External Verification Oracle
+      placeholder: "Which upstream suite (WPT, w3c/webref, browser engine) defines ground truth?"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context
+    validations:
+      required: false
