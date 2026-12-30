@@ -1,0 +1,67 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Maxim Kondrashin",
+    "email": "maxkondrashin@gmail.com",
+    "description": "Independent systems engineer (30+ years in embedded electronics, DSP, C/C++, Python, and SQLite) building deterministic, zero-regex open-source web standards infrastructure and verification tooling.",
+    "webpageUrl": {
+      "url": "https://spektranslate.org"
+    }
+  },
+  "projects": [
+    {
+      "guid": "web-platform-atlas",
+      "name": "Web Platform Atlas",
+      "description": "Open-source modular SQLite specification graph (1 spec = 1 read-only DB), upstream drift monitor, and deterministic MCP oracle uniting W3C/WHATWG specifications, WebRef, Web Platform Tests (WPT), and MDN BCD. v0.1.0 indexes 41 core specs (170,283 byte-exact slots, 12/13 WebRef layers) with a zero-regex HTML5 §13.2 reference parser passing 100% of 7,046 WPT tokenizer tests and 99.19% of 1,973 tree-construction tests (0 three-way discrepancies vs. live Chrome/159). Currently serving 1.72M automated requests/month on spektranslate.org.",
+      "webpageUrl": {
+        "url": "https://spektranslate.org"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/mkondr75/web-platform-atlas"
+      },
+      "licenses": [
+        "spdx:Apache-2.0",
+        "spdx:CC-BY-4.0"
+      ],
+      "tags": [
+        "web-standards",
+        "w3c",
+        "whatwg",
+        "sqlite",
+        "wpt",
+        "html5",
+        "css",
+        "mcp",
+        "developer-tools",
+        "open-data"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-repo",
+        "type": "other",
+        "address": "https://github.com/mkondr75/web-platform-atlas",
+        "description": "Direct project sponsorship and grant coordination via GitHub / email."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "floss-fund-annual-10k",
+        "status": "active",
+        "name": "Annual Core Maintenance & Spec Corpus Scaling",
+        "description": "Funds full-time maintenance of the open SQLite spec graph, automated daily upstream drift monitoring, C++20/Python WPT verification runners, and scaling from the 41-spec foundation toward the full 800+ web standards corpus.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "github-repo"
+        ]
+      }
+    ],
+    "history": []
+  }
+}
